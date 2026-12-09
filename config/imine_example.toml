@@ -1,0 +1,43 @@
+# Settings for one reaction series. Copy this file for each new data set
+# (e.g. config/my_imine_run1.toml) and change the values.
+# Lines starting with # are comments and are ignored.
+
+[data]
+# >>> PUT THE PATH TO YOUR DATA HERE <<<
+# The folder that contains the numbered experiment folders (1, 2, 3, ...),
+# i.e. the TopSpin "NAME" folder. Windows example:
+#   series_folder = "C:/Bruker/TopSpin4.4/data/shibin/nmr/imine_run1"
+# Relative paths are relative to this config file.
+series_folder = "../data/synthetic_imine"
+
+# Where tables and plots are written.
+output_folder = "../results/synthetic_imine"
+
+[processing]
+# true  = use the spectra you already processed in TopSpin (pdata/<procno>/1r)
+# false = process the raw FIDs here with the settings below
+use_topspin_processing = false
+procno = 1
+
+lb = 0.3              # exponential line broadening, Hz (TopSpin LB)
+zero_fill = 2         # zero filling factor
+# p0 = 0.0            # uncomment to fix phases (degrees); otherwise automatic
+# p1 = 0.0
+baseline_order = 3    # polynomial order for baseline correction
+ref_ppm = 0.0         # reference peak position: TMS 0.00, CHCl3 7.26, DMSO 2.50 ...
+ref_window = 0.2      # search this far (ppm) either side for the reference peak
+
+[reaction]
+# Names must match the region names below.
+starting_material = "aldehyde"
+product = "imine"
+
+# Integration regions. window = [low ppm, high ppm]; n_protons = how many
+# protons the signal represents (to compare signals fairly).
+[regions.aldehyde]
+window = [9.9, 10.1]     # benzaldehyde CHO
+n_protons = 1
+
+[regions.imine]
+window = [8.35, 8.55]    # imine CH=N
+n_protons = 1
