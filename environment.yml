@@ -1,0 +1,18 @@
+# Create the Python environment with:
+#   conda env create -f environment.yml
+#   conda activate insitu-nmr
+name: insitu-nmr
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - nmrglue
+  - pytest
+  - jupyterlab
+  - pip
+  - pip:
+      - -e .
